@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CREDO · Agentic Multivariate Time Series Cleaning</title>
+<meta name="description" content="CREDO learns a manifold from noisy time series and uses the credibility of each reading to decide how much to repair. Explore four signal examples and results across 30 settings.">
+<meta property="og:title" content="CREDO — Agentic Multivariate Time Series Cleaning via Credibility-Weighted Manifold Projection">
+<meta property="og:description" content="A closer look at credibility, projection and the fine line between sensor faults and real changes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jj-ccc.github.io/CREDO/assets/figures/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('credo-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/js/art.js"></script>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/main.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true"><defs>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .65a11.65 11.65 0 0 0-3.68 22.7c.58.1.8-.25.8-.56v-2.17c-3.26.7-3.95-1.38-3.95-1.38-.52-1.36-1.3-1.72-1.3-1.72-1.06-.73.08-.72.08-.72 1.18.09 1.8 1.2 1.8 1.2 1.04 1.8 2.74 1.28 3.4.99.1-.76.41-1.28.75-1.57-2.6-.3-5.34-1.31-5.34-5.8 0-1.28.46-2.32 1.2-3.14-.11-.3-.51-1.49.12-3.11 0 0 1-.31 3.21 1.19a11.37 11.37 0 0 1 5.84 0c2.23-1.5 3.21-1.19 3.21-1.19.64 1.62.24 2.81.12 3.11.75.82 1.2 1.86 1.2 3.14 0 4.5-2.75 5.5-5.36 5.79.43.36.8 1.08.8 2.18v3.22c0 .31.2.67.8.56A11.65 11.65 0 0 0 12 .65Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M4 10V4h6M20 10V4h-6M4 14v6h6m4 0h6v-6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.6A9.1 9.1 0 0 1 10.4 3.1a9.1 9.1 0 1 0 10.5 10.5Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+<symbol id="icon-replay" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8.4 8.4 0 1 1 1.6 7"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top" aria-label="CREDO home"><img src="assets/mark.svg" width="38" height="34" alt="">CREDO</a>
+<nav id="navigation" aria-label="Main">
+<a href="#overview">Overview</a><a href="#method">Method</a><a href="#examples">Examples</a><a href="#results">Results</a>
+</nav>
+<div class="tools">
+<button class="iconbtn" id="theme" aria-label="Switch to dark theme"><svg><use href="#moon"/></svg></button>
+<a class="git" href="https://github.com/jj-ccc/CREDO_code" target="_blank" rel="noopener"><svg><use href="#github"/></svg> GitHub <svg class="ext"><use href="#arrow"/></svg></a>
+<button class="iconbtn mobile" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg><use href="#menu"/></svg></button>
+</div></div></header>
+<main id="main">
+<div class="wrap">
+<section class="hero" id="overview" aria-labelledby="title">
+<div class="heading">
+<h1 id="title"><span class="display">CREDO</span><span class="sr">: </span><span class="subtitle">Agentic Multivariate Time Series<br class="wide"> Cleaning via Credibility-Weighted<br class="wide"> <em>Manifold Projection</em></span></h1>
+<div class="authors"><span><a href="https://orcid.org/0009-0005-1533-9263" target="_blank" rel="noopener" title="ORCID 0009-0005-1533-9263">Yujia Chen</a><sup>1</sup></span> <span><a href="https://orcid.org/0000-0002-8009-4240" target="_blank" rel="noopener" title="ORCID 0000-0002-8009-4240">Rui Sun</a><sup>2</sup></span> <span><a href="https://orcid.org/0000-0001-8131-6944" target="_blank" rel="noopener" title="ORCID 0000-0001-8131-6944">Huayu Mai</a><sup>1,†</sup></span> <span><a href="https://orcid.org/0000-0003-1856-9564" target="_blank" rel="noopener" title="ORCID 0000-0003-1856-9564">Tianzhu Zhang</a><sup>1</sup></span> <span><a href="https://orcid.org/0000-0003-0066-3448" target="_blank" rel="noopener" title="ORCID 0000-0003-0066-3448">Yongdong Zhang</a><sup>1</sup></span> <span><a href="https://orcid.org/0000-0001-8451-0881" target="_blank" rel="noopener" title="ORCID 0000-0001-8451-0881">Feng Wu</a><sup>1</sup></span></div>
+<div class="affils"><span><sup>1</sup> University of Science and Technology of China</span><span><sup>2</sup> Tsinghua University</span><span><sup>†</sup> Now with KlingAI</span></div>
+<div class="actions">
+<a class="btn primary" href="https://github.com/jj-ccc/CREDO_code" target="_blank" rel="noopener"><svg><use href="#github"/></svg>View code</a>
+<a class="btn" href="#results">Explore results<svg><use href="#down"/></svg></a>
+</div>
+</div>
+<figure class="visual">
+<div class="drawing"><canvas id="surface" aria-label="A conceptual, low-dimensional manifold. Orange observations move toward the blue projection by an adjustable fraction."></canvas>
+<svg id="projection" viewBox="0 0 660 484" aria-hidden="true"></svg></div>
+<figcaption class="artcontrol"><button type="button" id="replay" class="iconbtn" aria-label="Replay the pull-back" title="Replay the pull-back"><svg><use href="#icon-replay"/></svg></button><label for="ratio">Pull-back</label><input id="ratio" type="range" value="76" min="0" max="100" step="1"><output for="ratio">76%</output></figcaption>
+</figure>
+</section>
+<dl class="metrics" aria-label="Main benchmark findings">
+<div><dt>Settings won</dt><dd>30<span>/</span>30</dd></div>
+<div><dt>Mean RMSE reduction<sup>∗</sup></dt><dd>38.8<span>%</span></dd></div>
+<div><dt>Competing methods</dt><dd>18</dd></div>
+<div><dt>Test inputs</dt><dd>262</dd></div>
+</dl>
+<div class="stat-note">∗ Relative to the strongest competing method in each setting. <a href="#results">See the comparison <svg><use href="#down"/></svg></a></div>
+<section class="intro" aria-labelledby="why">
+<div class="eyebrow">The idea</div>
+<h2 id="why">Which readings should change, <em>and by how much?</em></h2>
+<p>A failing sensor and a real change in operating conditions can look remarkably similar. CREDO estimates the probability that each reading is trustworthy. That credibility guides both what the model learns from the contaminated series and how far it moves each reading toward a plausible value.</p>
+</section>
+<section id="method" class="chapter">
+<div class="eyebrow">01 &nbsp; / &nbsp; Method</div>
+<div class="lead"><h2>Learning the shape<br>of <em>normal behavior.</em></h2>
+<p>Normal windows tend to occupy a small part of the space of possible signals. CREDO learns this structure without clean labels, then uses it to project faulty segments back toward the learned manifold.</p></div>
+<div class="stages">
+<article><b>01</b><h3>Estimate credibility</h3><p>Five statistical probes initialize credibility. A hierarchical VAE, Chronos-2 and Qwen3-VL-32B contribute reconstruction, temporal and visual evidence.</p></article>
+<article><b>02</b><h3>Learn and project</h3><p>Credibility weights the VAE training loss. The planning agent chooses a workflow, then a typed projection handles each segment according to its fault.</p></article>
+<article><b>03</b><h3>Control the repair</h3><p>Evidence for keeping the observation reduces the pull toward its projection. An offset, a missing block and a real switch call for different corrections.</p></article>
+</div>
+<div class="formula"><div class="math" aria-label="Y equals X plus W times P of X minus X"><i>Y</i> = <i>X</i> + <i class="accent">W</i> ⊙ (<i>P</i>(<i>X</i>) − <i>X</i>)</div><p><strong>W</strong> controls the size of each move. At zero the observation stays in place. At one the projection replaces it. <a href="#overview" id="try">Try the slider above <svg><use href="#arrow"/></svg></a></p></div>
+<details class="frame"><summary>View the full architecture <span>Figure 2</span></summary>
+<button class="plate" data-caption="The learning and cleaning stages of CREDO" aria-label="Enlarge the architecture"><img src="assets/figures/framework.png" alt="Two-stage architecture with alternating manifold learning and agent evidence, followed by planning, typed projection and gated pull-back" width="2200" height="1533" loading="lazy"><svg><use href="#open"/></svg></button></details>
+</section>
+<section class="chapter" id="examples">
+<div class="eyebrow">02 &nbsp; / &nbsp; Examples</div>
+<div class="lead"><h2>Repair the fault.<br><em>Keep the switch.</em></h2><p>Four segments from the paper show the difference. Compare the observed signal, the best competitor on the full input, CREDO and the clean reference.</p></div>
+<div class="tabs" id="example-tabs" role="group" aria-label="Choose a segment"><button aria-pressed="true">Sustained bias</button><button aria-pressed="false">Slow drift</button><button aria-pressed="false">Genuine switch</button><button aria-pressed="false">ECG noise</button></div>
+<div class="tracebox">
+<div class="charttop"><h3 id="trace-title"></h3><span id="trace-span"></span></div>
+<div id="trace"></div>
+<div id="legend" aria-label="Toggle signals"></div>
+<div class="caption"><p id="trace-text" aria-live="polite"></p><p id="trace-note"></p></div>
+</div>
+<div class="case">
+<div><div class="eyebrow">A closer look &nbsp; / &nbsp; PSM</div><h3>38 windows, one offset</h3>
+<p>Before repair, 29 windows fall outside the contour enclosing 90% of clean windows. After repair, all 38 fall inside. The clean reference is used here only to visualize the result.</p></div>
+<button class="plate" data-caption="PSM · The same fault in window space and in time" aria-label="Enlarge the PSM figure"><img src="assets/figures/psm.png" alt="Observed PSM windows shift toward the clean distribution after repair. The right panel shows the same interval over time." width="2200" height="726" loading="lazy"><svg><use href="#open"/></svg></button>
+</div>
+</section>
+<section class="chapter" id="results">
+<div class="eyebrow">03 &nbsp; / &nbsp; Results</div>
+<div class="lead"><h2>Across all<br><em>30 settings.</em></h2><p>CREDO achieved the lowest mean RMSE in every setting. Each row uses its own strongest competitor. Select any row to inspect all 18 methods and the unrepaired reference, R0.</p></div>
+<div class="result-head"><div id="filters" class="tabs" role="group" aria-label="Filter benchmark tracks"><button aria-pressed="true" data-track="All">All</button><button aria-pressed="false" data-track="A">Row errors</button><button aria-pressed="false" data-track="B">Cell faults</button><button aria-pressed="false" data-track="C">ECG noise</button></div>
+<a class="file" href="assets/data/credo-benchmark.csv" download><svg><use href="#download"/></svg>Download CSV</a></div>
+<div class="table-controls"><div class="pickers">
+<label class="sr" for="dataset">Dataset</label><select id="dataset"><option value="">All datasets</option></select>
+<label class="sr" for="baseline">Comparison method</label><select id="baseline"><option value="">Strongest competitor</option></select></div>
+<p id="agg" aria-live="polite"></p></div>
+<div class="bench"><table><thead><tr><th>Dataset</th><th>Setting</th><th>Competitor</th><th>RMSE</th><th>CREDO</th><th><button type="button" id="sort" title="Sort by RMSE reduction">Reduction <span>↕</span></button></th></tr></thead><tbody id="entries"></tbody></table></div>
+<button id="expand" class="all"></button>
+<p class="table-note">Lower RMSE is better. Each setting averages its inputs before the percentage reduction is calculated. Raw error scales differ across datasets. The headline statistic gives each of the 30 settings equal weight.</p>
+<div class="held"><div class="eyebrow">Held-out data</div><h3>Generalization to Weather</h3><p>With CREDO’s settings frozen, mean RMSE on Weather was <strong>0.342</strong> for mixed faults and <strong>0.250</strong> for row errors after channel-wise MAD scaling. The corresponding row error in original units was <strong>7.49</strong>. Weather is separate from the 30 settings above.</p></div>
+</section>
+<noscript>Interactive plots require JavaScript. You can still download the complete results as a CSV or view the architecture.</noscript>
+</div>
+</main>
+<footer><div class="wrap"><a href="#top" class="brand"><img src="assets/mark.svg" width="34" height="30" alt="">CREDO</a><span>University of Science and Technology of China &nbsp; / &nbsp; Tsinghua University</span><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="detail"><div class="dlg-head"><h3 id="detail-title"></h3><button class="iconbtn close" aria-label="Close"><svg><use href="#x"/></svg></button></div><div id="detail-body"></div></dialog>
+</body></html>
