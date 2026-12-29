@@ -14,10 +14,12 @@
 <link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem('credo-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/exhibits.css?v=2">
 <script defer src="assets/js/art.js"></script>
 <script defer src="assets/js/data.js"></script>
-<script defer src="assets/js/main.js"></script>
+<script defer src="assets/js/evidence.js?v=2"></script>
+<script defer src="assets/js/main.js?v=2"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true"><defs>
@@ -36,7 +38,7 @@
 <header><div class="wrap bar">
 <a class="brand" href="#top" aria-label="CREDO home"><img src="assets/mark.svg" width="38" height="34" alt="">CREDO</a>
 <nav id="navigation" aria-label="Main">
-<a href="#overview">Overview</a><a href="#method">Method</a><a href="#examples">Examples</a><a href="#results">Results</a>
+<a href="#overview">Overview</a><a href="#method">Method</a><a href="#examples">Examples</a><a href="#results">Results</a><a href="#transfer">Transfer</a>
 </nav>
 <div class="tools">
 <button class="iconbtn" id="theme" aria-label="Switch to dark theme"><svg><use href="#moon"/></svg></button>
@@ -71,31 +73,27 @@
 <section class="intro" aria-labelledby="why">
 <div class="eyebrow">The idea</div>
 <h2 id="why">Which readings should change, <em>and by how much?</em></h2>
-<p>A failing sensor and a real change in operating conditions can look remarkably similar. CREDO estimates the probability that each reading is trustworthy. That credibility guides both what the model learns from the contaminated series and how far it moves each reading toward a plausible value.</p>
+<p>A failing sensor and a real change in operating conditions can look remarkably similar. CREDO estimates how much to trust each reading. That credibility guides both what the model learns from the contaminated series and how far it moves each reading toward a plausible value.</p>
 </section>
 <section id="method" class="chapter">
 <div class="eyebrow">01 &nbsp; / &nbsp; Method</div>
 <div class="lead"><h2>Learning the shape<br>of <em>normal behavior.</em></h2>
 <p>Normal windows tend to occupy a small part of the space of possible signals. CREDO learns this structure without clean labels, then uses it to project faulty segments back toward the learned manifold.</p></div>
+<div class="process">
 <div class="stages">
 <article><b>01</b><h3>Estimate credibility</h3><p>Five statistical probes initialize credibility. A hierarchical VAE, Chronos-2 and Qwen3-VL-32B contribute reconstruction, temporal and visual evidence.</p></article>
 <article><b>02</b><h3>Learn and project</h3><p>Credibility weights the VAE training loss. The planning agent chooses a workflow, then a typed projection handles each segment according to its fault.</p></article>
 <article><b>03</b><h3>Control the repair</h3><p>Evidence for keeping the observation reduces the pull toward its projection. An offset, a missing block and a real switch call for different corrections.</p></article>
 </div>
+<button class="plate" data-caption="The learning and cleaning stages of CREDO" aria-label="Enlarge the architecture"><img src="assets/figures/framework.png" alt="Two-stage architecture with alternating manifold learning and agent evidence, followed by planning, typed projection and gated pull-back" width="2200" height="1533" loading="lazy"><svg><use href="#open"/></svg></button>
+</div>
 <div class="formula"><div class="math" aria-label="Y equals X plus W times P of X minus X"><i>Y</i> = <i>X</i> + <i class="accent">W</i> ⊙ (<i>P</i>(<i>X</i>) − <i>X</i>)</div><p><strong>W</strong> controls the size of each move. At zero the observation stays in place. At one the projection replaces it. <a href="#overview" id="try">Try the slider above <svg><use href="#arrow"/></svg></a></p></div>
-<details class="frame"><summary>View the full architecture <span>Figure 2</span></summary>
-<button class="plate" data-caption="The learning and cleaning stages of CREDO" aria-label="Enlarge the architecture"><img src="assets/figures/framework.png" alt="Two-stage architecture with alternating manifold learning and agent evidence, followed by planning, typed projection and gated pull-back" width="2200" height="1533" loading="lazy"><svg><use href="#open"/></svg></button></details>
+
 </section>
 <section class="chapter" id="examples">
 <div class="eyebrow">02 &nbsp; / &nbsp; Examples</div>
-<div class="lead"><h2>Repair the fault.<br><em>Keep the switch.</em></h2><p>Four segments from the paper show the difference. Compare the observed signal, the best competitor on the full input, CREDO and the clean reference.</p></div>
-<div class="tabs" id="example-tabs" role="group" aria-label="Choose a segment"><button aria-pressed="true">Sustained bias</button><button aria-pressed="false">Slow drift</button><button aria-pressed="false">Genuine switch</button><button aria-pressed="false">ECG noise</button></div>
-<div class="tracebox">
-<div class="charttop"><h3 id="trace-title"></h3><span id="trace-span"></span></div>
-<div id="trace"></div>
-<div id="legend" aria-label="Toggle signals"></div>
-<div class="caption"><p id="trace-text" aria-live="polite"></p><p id="trace-note"></p></div>
-</div>
+<div class="lead"><h2>Repair the fault.<br><em>Keep the switch.</em></h2><p>Compare slow drift and a genuine switch on the same SWaT sensor. Select a curve label to hide it, or expand a panel for the scoring window and a closer look.</p></div>
+<div id="gallery" aria-label="Repair examples with segment RMSE"></div>
 <div class="case">
 <div><div class="eyebrow">A closer look &nbsp; / &nbsp; PSM</div><h3>38 windows, one offset</h3>
 <p>Before repair, 29 windows fall outside the contour enclosing 90% of clean windows. After repair, all 38 fall inside. The clean reference is used here only to visualize the result.</p></div>
@@ -104,7 +102,10 @@
 </section>
 <section class="chapter" id="results">
 <div class="eyebrow">03 &nbsp; / &nbsp; Results</div>
-<div class="lead"><h2>Across all<br><em>30 settings.</em></h2><p>CREDO achieved the lowest mean RMSE in every setting. Each row uses its own strongest competitor. Select any row to inspect all 18 methods and the unrepaired reference, R0.</p></div>
+<div class="lead"><h2>Across all<br><em>30 settings.</em></h2><p>CREDO achieved the lowest mean RMSE in every setting. The figures below pair the mean reduction for each track with one dataset’s RMSE at different corruption levels.</p></div>
+<div id="trends" aria-label="Track averages and example RMSE curves"></div>
+<div class="underplot"><p>Move along a curve or use the arrow keys to compare values. R0 keeps observed values and fills gaps by interpolation.</p><a class="file" href="assets/data/corruption-levels.csv" download><svg><use href="#download"/></svg>Level data</a></div>
+<div class="subhead"><h3>Setting by setting</h3><p>Choose a competitor for the entire table or open a row to compare all 18 methods.</p></div>
 <div class="result-head"><div id="filters" class="tabs" role="group" aria-label="Filter benchmark tracks"><button aria-pressed="true" data-track="All">All</button><button aria-pressed="false" data-track="A">Row errors</button><button aria-pressed="false" data-track="B">Cell faults</button><button aria-pressed="false" data-track="C">ECG noise</button></div>
 <a class="file" href="assets/data/credo-benchmark.csv" download><svg><use href="#download"/></svg>Download CSV</a></div>
 <div class="table-controls"><div class="pickers">
@@ -112,9 +113,37 @@
 <label class="sr" for="baseline">Comparison method</label><select id="baseline"><option value="">Strongest competitor</option></select></div>
 <p id="agg" aria-live="polite"></p></div>
 <div class="bench"><table><thead><tr><th>Dataset</th><th>Setting</th><th>Competitor</th><th>RMSE</th><th>CREDO</th><th><button type="button" id="sort" title="Sort by RMSE reduction">Reduction <span>↕</span></button></th></tr></thead><tbody id="entries"></tbody></table></div>
-<button id="expand" class="all"></button>
 <p class="table-note">Lower RMSE is better. Each setting averages its inputs before the percentage reduction is calculated. Raw error scales differ across datasets. The headline statistic gives each of the 30 settings equal weight.</p>
-<div class="held"><div class="eyebrow">Held-out data</div><h3>Generalization to Weather</h3><p>With CREDO’s settings frozen, mean RMSE on Weather was <strong>0.342</strong> for mixed faults and <strong>0.250</strong> for row errors after channel-wise MAD scaling. The corresponding row error in original units was <strong>7.49</strong>. Weather is separate from the 30 settings above.</p></div>
+</section>
+<section class="chapter" id="transfer">
+<div class="eyebrow">04 &nbsp; / &nbsp; Transfer</div>
+<div class="lead"><h2>Beyond the<br><em>main benchmark.</em></h2><p>Would the same settings work on an unseen dataset? Does repairing a training series help predict its future? These two experiments are separate from the 30 settings above.</p></div>
+<div class="experiment">
+<div class="ex-info"><div class="eyebrow">01 &nbsp; / &nbsp; Unseen data</div>
+<h3>Weather</h3><p>We froze CREDO before applying it to 21 weather variables. Each setting uses five inputs. Scaling each channel by its MAD keeps large numerical ranges from dominating the score.</p>
+<a class="file" href="assets/data/weather.csv" download><svg><use href="#download"/></svg>Weather scores</a></div>
+<div class="ex-chart"><div class="chart-label"><span>Mean RMSE ↓</span><span>Best competing method in each panel</span></div><div id="weather"></div>
+<p class="figure-note">Each panel has its own scale. The percentages compare CREDO with the strongest competing method.</p></div>
+</div>
+<div class="experiment">
+<div class="ex-info"><div class="eyebrow">02 &nbsp; / &nbsp; Forecasting</div>
+<h3>Predicting ahead</h3><p>We split the series first, cleaned only the first 80%, then trained two forecasters. Each model uses 96 steps to predict the next 24. Each mean covers five contaminated inputs and five training seeds.</p>
+<a class="file" href="assets/data/forecasting.csv" download><svg><use href="#download"/></svg>Forecast scores</a></div>
+<div class="ex-chart">
+<div class="split" aria-label="70 percent train, 10 percent validation, 20 percent held-out test"><span>Train · 70%</span><span>10%</span><span>Test · 20%</span></div>
+<div class="chart-label"><span>Train + validation</span><span>Untouched test</span></div>
+<div id="forecast"></div>
+<p class="figure-note">CREDO reduces test MSE relative to R0 in all four pairs and ranks first among cleaners in three. RVAE leads on PSM with PatchTST. Clean uses the uncontaminated prefix.</p></div>
+</div>
+</section>
+<section id="resources" class="chapter">
+<div class="eyebrow">05 &nbsp; / &nbsp; Reproduction</div>
+<div class="lead"><h2>From signal<br><em>to score.</em></h2><p>Explore a small VAE projection on CPU, reproduce a particular input, or rebuild the main table from the published scores. The repository includes the corruption generators, cleaner and evaluator.</p></div>
+<div class="routes">
+<a href="https://github.com/jj-ccc/CREDO_code/blob/main/examples/projection.py"><span>01 &nbsp; / &nbsp; CPU example <svg><use href="#arrow"/></svg></span><strong>Try a projection</strong><code>examples/projection.py</code></a>
+<a href="https://github.com/jj-ccc/CREDO_code/blob/main/examples/reproduce.py"><span>02 &nbsp; / &nbsp; One input <svg><use href="#arrow"/></svg></span><strong>Run the pipeline</strong><code>examples/reproduce.py</code></a>
+<a href="https://github.com/jj-ccc/CREDO_code/blob/main/results/metrics.csv"><span>03 &nbsp; / &nbsp; All inputs <svg><use href="#arrow"/></svg></span><strong>Inspect 4,978 scores</strong><code>results/metrics.csv</code></a>
+</div>
 </section>
 <noscript>Interactive plots require JavaScript. You can still download the complete results as a CSV or view the architecture.</noscript>
 </div>

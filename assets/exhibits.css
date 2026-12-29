@@ -1,0 +1,179 @@
+/* The architecture, repair windows and experiments share the same page grid. */
+.process{display:grid;grid-template-columns:36% 60%;gap:4%;align-items:center;margin:0 0 38px}
+.process .stages{grid-template-columns:1fr;margin:0;gap:21px}
+.process .stages article{padding-top:19px}
+.process h3{display:inline;margin-left:14px;font-size:27px}
+.process p{margin:7px 0 0;font-size:15px}
+.window-title,.wave-read,.keys,.chart-label,.level,.readings>div,.underplot,.subhead,.chart-name,.routes span,#weather div span{display:flex;align-items:center;justify-content:space-between}
+#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 5%;margin-bottom:65px}
+.window{min-width:0;break-inside:avoid}
+#gallery .window{border-top:1px solid var(--line);padding-top:23px}
+.window-title h3{margin-top:10px;font-size:32px}
+.window-title button{border:1px solid var(--line);color:var(--text)}
+.window-title button:hover{color:var(--blue);border-color:currentColor}
+.window .wave{margin:22px 0 16px}
+.wave svg,.line-chart svg{width:100%;height:auto;stroke:none;stroke-width:1;font:11px var(--mono);overflow:visible}
+.wave-read,.chart-label,.chart-name span,.level{color:var(--grey);font:12px/1.5 var(--mono)}
+.wave-read{border-bottom:1px solid var(--light);padding-bottom:8px}
+.keys{gap:4px 10px;margin:9px 0 12px;flex-wrap:wrap;font-size:13px}
+.keys button{display:flex;align-items:center;gap:6px;padding:4px 0;font-weight:525}
+.keys span,.readings b,#weather b{font:13px var(--mono)}
+.keys i,.readings i{display:inline-block;width:14px;border-top:2px solid var(--k)}
+.keys button:nth-child(3),.readings>div:first-child{color:var(--blue)}
+.keys button:last-child i,.readings>div:last-child i{border-top-style:dashed}
+.keys button[aria-pressed=false]{opacity:.5;text-decoration:line-through}
+.window p,.ex-info p,.subhead p{font-size:15px;line-height:1.65;color:var(--text)}
+dialog:has(.window){width:min(1020px,94vw)}
+#detail-body .window p{font-size:16px;color:var(--text)}
+#detail-body .window p+p{font-size:14px;color:var(--grey)}
+#detail-body .wave{margin-top:12px}
+#detail-body .keys{justify-content:flex-start;gap:4px 26px}
+#trends,.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
+.trend{border-top:1px solid var(--line);padding:23px 0 12px;break-inside:avoid}
+.avg{margin:28px 0 5px;font:440 clamp(54px,5.2vw,72px)/.93 var(--serif);letter-spacing:-.05em}
+.avg em{font-size:.76em;letter-spacing:0;margin-left:3px;color:var(--blue);font-style:normal}
+.avg-note,.figure-note,.underplot p{color:var(--grey);line-height:1.6;font-size:14px}
+.chart-name{margin:26px 0 13px;align-items:baseline}
+.chart-name h3{font-size:24px}
+.line-chart{cursor:crosshair;touch-action:pan-y;outline-offset:4px}
+.line-chart:focus-visible{outline:2px solid var(--blue)}
+.level{margin:8px 0;padding:6px 10px;background:var(--soft);color:var(--blue)}
+.level b{font-weight:500}
+.readings>div{padding:4px 10px;font-size:14px}
+.readings i{margin-right:10px;vertical-align:middle}
+.underplot{gap:22px;border-top:1px solid var(--line);padding-top:17px;margin:8px 0 67px}
+.file{white-space:nowrap;width:fit-content}
+.subhead{gap:22px;margin-bottom:17px}
+.subhead h3,.experiment h3{font-size:36px}
+@media(min-width:731px){
+ .bench thead{position:sticky;top:75px;z-index:1;background:var(--paper);box-shadow:0 1px var(--line)}
+ .bench tbody td{padding-block:10px}
+}
+#entries tr[data-track=A]+tr[data-track=B],#entries tr[data-track=B]+tr[data-track=C]{border-top:2px solid var(--grey)}
+.experiment{display:grid;grid-template-columns:28% 65%;gap:7%;border-top:1px solid var(--line);padding:42px 0 55px;break-inside:avoid}
+.experiment:last-child{padding-bottom:0}
+.experiment h3{margin:20px 0 9px}
+.ex-info .file{margin-top:22px}
+.ex-chart{min-width:0}
+.ex-chart .chart-label{margin:0 0 17px;gap:6px}
+#weather{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%}
+#weather h4{font:550 15px var(--sans);margin:0}
+#weather strong{font:440 clamp(32px,3.5vw,48px)/1.1 var(--serif);letter-spacing:-.045em;color:var(--blue);margin:13px 0 16px;display:block}
+#weather div{font-size:13px;padding:4px 0 13px}
+#weather div i{display:block;height:5px;border-radius:2px;background:var(--line);margin-top:4px}
+#weather div:nth-child(4) i{background:var(--series)}
+#weather div:last-child{color:var(--blue)}
+#weather div:last-child i{background:currentColor}
+.figure-note{margin-top:14px}
+.split{display:grid;grid-template-columns:7fr 1fr 2fr;gap:2px;font:12px var(--mono);color:var(--blue);margin-bottom:6px}
+.split span{background:var(--blue);color:var(--paper);padding:7px 0;text-align:center}
+.split span:first-child{text-align:left;padding-left:13px;border-radius:4px 0 0 4px}
+.split span:nth-child(2){background:var(--soft);color:var(--blue)}
+.split span:last-child{background:var(--ink);border-radius:0 4px 4px 0}
+.scores{display:grid;grid-template-columns:2fr repeat(4,1fr);text-align:right;font:14px var(--mono);align-items:center;border-bottom:1px solid var(--light)}
+.scores>div{padding:12px 8px}
+.scores.header{font:500 14px var(--sans);color:var(--grey);border-color:var(--line)}
+.scores>div:first-child{text-align:left;font-family:var(--sans);padding-left:0}
+.scores>div:last-child{color:var(--blue);padding-right:0}
+.scores span{color:var(--grey);margin-left:5px}
+.scores>div:nth-child(4){color:var(--blue);background:var(--soft)}
+.routes{gap:18px}
+.routes a{padding:22px 24px;background:var(--soft);border-radius:8px}
+.routes span{font:12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
+.routes svg{width:19px;height:19px}
+.routes strong{font:450 clamp(25px,2.3vw,32px)/1.2 var(--serif);display:block;letter-spacing:-.03em;margin:33px 0 6px}
+.routes code{color:var(--text);font:13px var(--mono)}
+.routes a:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+
+@media(max-width:1110px){
+ .process{grid-template-columns:42% 54%}
+ .process h3{font-size:24px}
+ .keys{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 6%}
+ .keys span{margin-left:auto}
+ .experiment{grid-template-columns:30% 66%;gap:4%}
+ .avg-note{font-size:12px}
+ .routes{gap:12px}
+ .routes a{padding:20px 15px}
+ .routes code{font-size:12px}
+ #weather{gap:4%}
+ .scores span{display:block;margin:0}
+}
+@media(max-width:940px){
+ .bar{gap:16px}
+ nav{gap:17px}
+ nav a{font-size:13px}
+ .process{display:block}
+ .process .stages{grid-template-columns:repeat(3,1fr);margin-bottom:28px}
+ .process h3{display:block;margin:10px 0}
+ #gallery{column-gap:4%}
+ .window-title h3{font-size:28px}
+ .window-title .eyebrow{font-size:10px}
+ .window p{font-size:14px}
+ .wave-read,.chart-name span{font-size:10px}
+ .chart-name h3{font-size:20px}
+ .avg-note{min-height:42px}
+ .chart-name{margin-top:18px}
+ .subhead{display:block}
+ .subhead p{margin-top:9px}
+ .experiment{grid-template-columns:1fr;gap:26px}
+ .routes span{font-size:10px}
+ .routes strong{font-size:22px}
+ .routes code{font-size:11px}
+}
+@media(min-width:731px) and (max-width:860px){
+ .bench thead{top:67px}
+ .bar{gap:12px}
+ nav{gap:14px}
+ .git{font-size:13px;padding-inline:7px}
+}
+@media(max-width:730px){
+ .process .stages,#gallery,#trends,.routes{grid-template-columns:minmax(0,1fr);gap:22px}
+ .process h3{display:inline;margin:0 0 0 10px}
+ .process p{font-size:14px}
+ #gallery{margin-bottom:38px;gap:34px}
+ .window .wave{margin:15px 0 12px}
+ .wave-read{font-size:11px}
+ .keys{margin:8px 0}
+ .keys button,.keys span{font-size:12px}
+ .window-title h3{font-size:27px}
+ .window-title .eyebrow{font-size:11px}
+ #detail-body .keys{gap:4px 6%}
+ .trend{padding-bottom:4px}
+ .trend .avg{margin-top:20px}
+ .avg-note{min-height:0;font-size:13px}
+ .line-chart{max-width:400px;margin:0 auto}
+ .chart-name{margin-top:23px}
+ .chart-name h3{font-size:24px}
+ .chart-name span{font-size:12px}
+ .underplot{flex-direction:column;align-items:flex-start;gap:12px;margin:22px 0 49px}
+ .experiment{padding:30px 0}
+ .experiment h3,.subhead h3{font-size:30px}
+ .chart-label{font-size:11px}
+ .chart-label span:last-child{text-align:right}
+ .ex-info .file{margin-top:13px}
+ #weather{gap:3%}
+ #weather h4{font-size:12px}
+ #weather b,#weather div{font-size:11px}
+ #weather strong{font-size:clamp(25px,7.2vw,35px)}
+ .split{font-size:10px}
+ .scores,.scores.header{font-size:clamp(10px,2.8vw,13px);grid-template-columns:1.4fr repeat(4,1fr)}
+ .scores>div{padding:10px 3px}
+ .routes{gap:10px}
+ .routes a{padding:18px 20px}
+ .routes span{font-size:12px}
+ .routes strong{font-size:27px;margin:20px 0 3px}
+ .routes code{font-size:13px}
+}
+@media(max-width:420px){
+ #weather h4{font-size:11px;letter-spacing:-.025em}
+ #weather div span{display:block}
+ #weather b{display:block}
+ .keys i{width:11px}
+ .keys button{gap:4px}
+ .scores>div{padding-inline:2px}
+ .split{font-size:9px}
+}
+@media print{
+ .process,.window,.experiment,.trend{break-inside:avoid}
+ .bench thead{position:static}
+}
