@@ -53,4 +53,4 @@ Run `python -m http.server 8000` in this directory and open `http://localhost:80
 | `assets/js/evidence.js` | Level curves, Weather and forecast summaries |
 | `assets/js/main.js` | Signal toggles, keyboard controls, filters and detail views |
 | `assets/style.css` and `assets/exhibits.css` | Layout, charts, typography and light and dark themes |
-| `assets/fonts/` | Newsreader, DM Sans and IBM Plex Mono with their licenses |
+| `assets/fonts/` | Manrope, Geist and IBM Plex Mono with their licenses |

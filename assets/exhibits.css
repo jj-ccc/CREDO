@@ -2,22 +2,22 @@
 .process{display:grid;grid-template-columns:36% 60%;gap:4%;align-items:center;margin:0 0 38px}
 .process .stages{grid-template-columns:1fr;margin:0;gap:21px}
 .process .stages article{padding-top:19px}
-.process h3{display:inline;margin-left:14px;font-size:27px}
+.process h3{display:inline;margin-left:13px;font-size:24px}
 .process p{margin:7px 0 0;font-size:15px}
 .window-title,.wave-read,.keys,.chart-label,.level,.readings>div,.underplot,.subhead,.chart-name,.routes span,#weather div span{display:flex;align-items:center;justify-content:space-between}
 #gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 5%;margin-bottom:65px}
 .window{min-width:0;break-inside:avoid}
 #gallery .window{border-top:1px solid var(--line);padding-top:23px}
-.window-title h3{margin-top:10px;font-size:32px}
+.window-title h3{margin-top:8px;font-size:28px}
 .window-title button{border:1px solid var(--line);color:var(--text)}
 .window-title button:hover{color:var(--blue);border-color:currentColor}
 .window .wave{margin:22px 0 16px}
-.wave svg,.line-chart svg{width:100%;height:auto;stroke:none;stroke-width:1;font:11px var(--mono);overflow:visible}
-.wave-read,.chart-label,.chart-name span,.level{color:var(--grey);font:12px/1.5 var(--mono)}
+.wave svg,.line-chart svg{width:100%;height:auto;stroke:none;stroke-width:1;font:460 11.5px var(--sans);overflow:visible}
+.wave-read,.chart-label,.chart-name span,.level{color:var(--grey);font:500 12.5px/1.5 var(--sans)}
 .wave-read{border-bottom:1px solid var(--light);padding-bottom:8px}
 .keys{gap:4px 10px;margin:9px 0 12px;flex-wrap:wrap;font-size:13px}
 .keys button{display:flex;align-items:center;gap:6px;padding:4px 0;font-weight:525}
-.keys span,.readings b,#weather b{font:13px var(--mono)}
+.keys span,.readings b,#weather b{font:480 13px var(--sans)}
 .keys i,.readings i{display:inline-block;width:14px;border-top:2px solid var(--k)}
 .keys button:nth-child(3),.readings>div:first-child{color:var(--blue)}
 .keys button:last-child i,.readings>div:last-child i{border-top-style:dashed}
@@ -30,11 +30,11 @@ dialog:has(.window){width:min(1020px,94vw)}
 #detail-body .keys{justify-content:flex-start;gap:4px 26px}
 #trends,.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
 .trend{border-top:1px solid var(--line);padding:23px 0 12px;break-inside:avoid}
-.avg{margin:28px 0 5px;font:440 clamp(54px,5.2vw,72px)/.93 var(--serif);letter-spacing:-.05em}
+.avg{margin:19px 0 8px;font:580 clamp(48px,4.65vw,63px)/1.06 var(--sans);letter-spacing:-.045em}
 .avg em{font-size:.76em;letter-spacing:0;margin-left:3px;color:var(--blue);font-style:normal}
 .avg-note,.figure-note,.underplot p{color:var(--grey);line-height:1.6;font-size:14px}
 .chart-name{margin:26px 0 13px;align-items:baseline}
-.chart-name h3{font-size:24px}
+.chart-name h3{font-size:22px}
 .line-chart{cursor:crosshair;touch-action:pan-y;outline-offset:4px}
 .line-chart:focus-visible{outline:2px solid var(--blue)}
 .level{margin:8px 0;padding:6px 10px;background:var(--soft);color:var(--blue)}
@@ -44,7 +44,7 @@ dialog:has(.window){width:min(1020px,94vw)}
 .underplot{gap:22px;border-top:1px solid var(--line);padding-top:17px;margin:8px 0 67px}
 .file{white-space:nowrap;width:fit-content}
 .subhead{gap:22px;margin-bottom:17px}
-.subhead h3,.experiment h3{font-size:36px}
+.subhead h3,.experiment h3{font-size:31px}
 @media(min-width:731px){
  .bench thead{position:sticky;top:75px;z-index:1;background:var(--paper);box-shadow:0 1px var(--line)}
  .bench tbody td{padding-block:10px}
@@ -58,19 +58,19 @@ dialog:has(.window){width:min(1020px,94vw)}
 .ex-chart .chart-label{margin:0 0 17px;gap:6px}
 #weather{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%}
 #weather h4{font:550 15px var(--sans);margin:0}
-#weather strong{font:440 clamp(32px,3.5vw,48px)/1.1 var(--serif);letter-spacing:-.045em;color:var(--blue);margin:13px 0 16px;display:block}
+#weather strong{font:560 clamp(28px,3.15vw,43px)/1.15 var(--sans);letter-spacing:-.04em;color:var(--blue);margin:13px 0 16px;display:block}
 #weather div{font-size:13px;padding:4px 0 13px}
 #weather div i{display:block;height:5px;border-radius:2px;background:var(--line);margin-top:4px}
 #weather div:nth-child(4) i{background:var(--series)}
 #weather div:last-child{color:var(--blue)}
 #weather div:last-child i{background:currentColor}
 .figure-note{margin-top:14px}
-.split{display:grid;grid-template-columns:7fr 1fr 2fr;gap:2px;font:12px var(--mono);color:var(--blue);margin-bottom:6px}
+.split{display:grid;grid-template-columns:7fr 1fr 2fr;gap:2px;font:510 12px var(--sans);color:var(--blue);margin-bottom:6px}
 .split span{background:var(--blue);color:var(--paper);padding:7px 0;text-align:center}
 .split span:first-child{text-align:left;padding-left:13px;border-radius:4px 0 0 4px}
 .split span:nth-child(2){background:var(--soft);color:var(--blue)}
 .split span:last-child{background:var(--ink);border-radius:0 4px 4px 0}
-.scores{display:grid;grid-template-columns:2fr repeat(4,1fr);text-align:right;font:14px var(--mono);align-items:center;border-bottom:1px solid var(--light)}
+.scores{display:grid;grid-template-columns:2fr repeat(4,1fr);text-align:right;font:460 14px var(--sans);align-items:center;border-bottom:1px solid var(--light)}
 .scores>div{padding:12px 8px}
 .scores.header{font:500 14px var(--sans);color:var(--grey);border-color:var(--line)}
 .scores>div:first-child{text-align:left;font-family:var(--sans);padding-left:0}
@@ -79,15 +79,15 @@ dialog:has(.window){width:min(1020px,94vw)}
 .scores>div:nth-child(4){color:var(--blue);background:var(--soft)}
 .routes{gap:18px}
 .routes a{padding:22px 24px;background:var(--soft);border-radius:8px}
-.routes span{font:12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
+.routes span{font:510 12px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
 .routes svg{width:19px;height:19px}
-.routes strong{font:450 clamp(25px,2.3vw,32px)/1.2 var(--serif);display:block;letter-spacing:-.03em;margin:33px 0 6px}
+.routes strong{font:650 clamp(22px,2.1vw,28px)/1.25 var(--display);display:block;letter-spacing:-.03em;margin:33px 0 6px}
 .routes code{color:var(--text);font:13px var(--mono)}
 .routes a:hover{box-shadow:inset 0 0 0 1px var(--blue)}
 
 @media(max-width:1110px){
  .process{grid-template-columns:42% 54%}
- .process h3{font-size:24px}
+ .process h3{font-size:22px}
  .keys{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 6%}
  .keys span{margin-left:auto}
  .experiment{grid-template-columns:30% 66%;gap:4%}
@@ -143,7 +143,7 @@ dialog:has(.window){width:min(1020px,94vw)}
  .avg-note{min-height:0;font-size:13px}
  .line-chart{max-width:400px;margin:0 auto}
  .chart-name{margin-top:23px}
- .chart-name h3{font-size:24px}
+ .chart-name h3{font-size:22px}
  .chart-name span{font-size:12px}
  .underplot{flex-direction:column;align-items:flex-start;gap:12px;margin:22px 0 49px}
  .experiment{padding:30px 0}

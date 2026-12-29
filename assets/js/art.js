@@ -108,7 +108,7 @@ function paint(w){
  function label(p,pt,s,color,side='start'){
   const [x,y]=pt,l=side==='start'?1:-1;
   line('M'+pair(p)+' L'+pair([x-l*20,y-5])+' H'+(x-l*6),color,1.1);
-  el('text',{x,y,'text-anchor':side,'font-family':'DM, sans-serif','font-size':canvas.clientWidth<480?19:15.5,'font-weight':560,fill:color,stroke:light,'stroke-width':4,'paint-order':'stroke', 'stroke-linejoin':'round'},s);
+  el('text',{x,y,'text-anchor':side,'font-family':'Geist, Arial, sans-serif','font-size':canvas.clientWidth<480?19:15.5,'font-weight':560,fill:color,stroke:light,'stroke-width':4,'paint-order':'stroke', 'stroke-linejoin':'round'},s);
  }
  const o=X[anchor],p=P[anchor],y=Y[anchor];
  label(o,[434,52],'Observed',red);
